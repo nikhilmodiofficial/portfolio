@@ -340,7 +340,7 @@ function groups(rows){const g={};rows.forEach(d=>{if(!d.b.startsWith('Unknown'))
 /* hero carousel + tuner */
 let G=[],cur=0;
 function scale(){let h='';for(let x=140;x<=220;x+=5){const big=x%20===0;h+=`<div class="tick ${big||x%10===0?'tk2':''}" style="left:${pos(x)}">${big?`<em>${x}</em>`:''}</div>`}$('scale').innerHTML=h}
-function hero(rows){const s=st(rows.map(d=>d.m));$('lede').innerHTML=s?`Swipe to see each board. Based on ${s.n} interviews shared by candidates. <button id="why">How reliable is this?</button>`:'No interviews match your filters.';
+function hero(rows){const s=st(rows.map(d=>d.m));$('lede').innerHTML=s?`Real marks from ${s.n} candidates who faced these boards. Swipe to find yours. <button id="why">How reliable is this?</button>`:'No interviews match your filters.';
  G=groups(rows);
  $('car').innerHTML=G.map(([b,s],i)=>{const p=BP[b]||['',[]];return`<button class="card" data-i="${i}" aria-label="${esc(b)}, typical score ${Math.round(s.med)}. Tap to flip."><div class="face" style="background:${colOf(b)}"><div class="bn">${esc(b)}</div><div class="bs">${s.n} interviews shared</div><div class="bm"><b>${Math.round(s.med)}</b><span>typical score<br>${pc(s.hi)} got 200+</span></div></div><div class="face back"><div class="bn">${esc(p[0])}</div><ul>${p[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="open" data-open="${esc(b)}">See all details</span></div></button>`}).join('')||'<div class="w empty">No boards match.</div>';
  cur=Math.min(cur,Math.max(0,G.length-1));tune(cur)}
