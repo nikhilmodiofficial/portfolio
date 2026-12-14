@@ -6,10 +6,10 @@
 <title>UPSC PT Forensics</title>
 <meta name="claude:search" content="UPSC PT Forensics: an interactive explorer of UPSC CSE 2025 interview (personality test) marks, board by board, from 134 transcripts shared on a Telegram channel. Filter by board, month, session, background, optional and marks, sort boards, slice the distribution and read each transcript summary. Built as a mobile-first Telegram Mini App style data explorer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#0e1017);--soft:light-dark(#f1f2f6,#171a24);--line:light-dark(#dfe2ea,#2a2f3e);--ink:light-dark(#15171c,#e9ebf2);--mute:light-dark(#575c6b,#a4a9b8);--hi:light-dark(#1d2bd8,#7fa2ff);--on-hi:light-dark(#fbfbfd,#0e1017);--hisoft:light-dark(#e0e4fb,#1e2a52);--lo:light-dark(#b4380c,#ff9a6b);--losoft:light-dark(#fbe6dc,#45230f);--band:#1a27c4;--on-band:#f6f7ff;--on-band-mute:#d3d8ff;--f-body:'IBM Plex Sans',ui-sans-serif,sans-serif;--f-disp:'Hepta Slab',ui-serif,serif}
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0f1420);--soft:light-dark(#eceef2,#182031);--line:light-dark(#d9dce3,#2a3347);--ink:light-dark(#121826,#e8ebf2);--mute:light-dark(#525a6b,#a5adbf);--hi:light-dark(#1f3a93,#8fb0ff);--on-hi:light-dark(#f6f7f9,#0f1420);--hisoft:light-dark(#dde4f6,#1c2b52);--lo:light-dark(#b30f2a,#ff8597);--losoft:light-dark(#f8e1e4,#3d1820);--band:#13203f;--on-band:#f3f5fa;--on-band-mute:#c3cbe0;--f-body:'IBM Plex Sans',ui-sans-serif,sans-serif;--f-disp:'Libre Bodoni',ui-serif,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);font-variant-numeric:tabular-nums;font-synthesis:none;overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -28,7 +28,7 @@ button,select,input{font:inherit;color:inherit}
 .top{background:var(--band);color:var(--on-band);padding:16px 0 22px}
 .brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
 .brand svg{flex:none}
-.brand b{display:block;font:700 19px/1.1 var(--f-disp);letter-spacing:-.01em}
+.brand b{display:block;font:700 20px/1.1 var(--f-disp)}
 .brand small{display:block;font-size:13px;color:var(--on-band-mute);margin-top:1px}
 .top h1{font-size:clamp(28px,5.4vw,44px);max-width:20ch}
 .top p{margin:10px 0 0;color:var(--on-band-mute);max-width:60ch}
@@ -193,7 +193,7 @@ const PAT=[
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined?Telegram.WebApp:null;
 const hap=()=>{try{tg&&tg.HapticFeedback.selectionChanged()}catch(e){}};
-if(tg){try{tg.ready();tg.expand();if(tg.colorScheme)document.documentElement.dataset.theme=tg.colorScheme;tg.setHeaderColor&&tg.setHeaderColor('#1a27c4')}catch(e){}}
+if(tg){try{tg.ready();tg.expand();if(tg.colorScheme)document.documentElement.dataset.theme=tg.colorScheme;tg.setHeaderColor&&tg.setHeaderColor('#13203f')}catch(e){}}
 const uniq=(k)=>[...new Set(D.flatMap(d=>Array.isArray(d[k])?d[k]:[d[k]]).filter(Boolean))];
 const boards=uniq('b').sort((a,b)=>a.startsWith('Unknown')-b.startsWith('Unknown')||a.localeCompare(b));
 const F={b:new Set(),mo:new Set(),s:new Set(),w:new Set(),bg:new Set(),op:new Set(),min:140,max:215,q:''};
