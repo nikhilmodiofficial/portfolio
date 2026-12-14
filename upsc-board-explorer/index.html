@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UPSC interview board explorer</title>
-<meta name="claude:search" content="An interactive explorer of UPSC CSE 2025 interview (personality test) marks, board by board, from 134 transcripts shared on a Telegram channel. Filter by board, month, session, background, optional and marks, sort boards, slice the distribution and read each transcript summary. Built as a mobile-first Telegram Mini App style data explorer.">
+<title>UPSC PT Forensics</title>
+<meta name="claude:search" content="UPSC PT Forensics: an interactive explorer of UPSC CSE 2025 interview (personality test) marks, board by board, from 134 transcripts shared on a Telegram channel. Filter by board, month, session, background, optional and marks, sort boards, slice the distribution and read each transcript summary. Built as a mobile-first Telegram Mini App style data explorer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--soft:light-dark(#f3f4f8,#161827);--line:light-dark(#e3e5ee,#2a2d42);--ink:light-dark(#14110f,#eceaf4);--mute:light-dark(#5b5f70,#a3a6ba);--hi:light-dark(#1d2bd8,#8b95ff);--hisoft:light-dark(#dfe2fd,#252a63);--lo:light-dark(#b4380c,#ff9a6b);--losoft:light-dark(#fbe3d8,#4a2416);--band:#1d2bd8}
+:root{color-scheme:light dark;--bg:light-dark(#fbfbfd,#0e1017);--soft:light-dark(#f1f2f6,#171a24);--line:light-dark(#dfe2ea,#2a2f3e);--ink:light-dark(#15171c,#e9ebf2);--mute:light-dark(#575c6b,#a4a9b8);--hi:light-dark(#1d2bd8,#7fa2ff);--on-hi:light-dark(#fbfbfd,#0e1017);--hisoft:light-dark(#e0e4fb,#1e2a52);--lo:light-dark(#b4380c,#ff9a6b);--losoft:light-dark(#fbe6dc,#45230f);--band:#1a27c4;--on-band:#f6f7ff;--on-band-mute:#d3d8ff;--f-body:'IBM Plex Sans',ui-sans-serif,sans-serif;--f-disp:'Hepta Slab',ui-serif,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);font-variant-numeric:tabular-nums;font-synthesis:none;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--f-disp);font-weight:600;line-height:1.12;margin:0;text-wrap:balance;overflow-wrap:break-word}
+p{text-wrap:pretty}
+button:active{filter:brightness(.94)}
 button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
@@ -23,19 +25,27 @@ button,select,input{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.top{background:var(--band);color:#fff;padding:22px 0 18px}
-.top h1{font-size:clamp(28px,6vw,48px);max-width:18ch}
-.top p{margin:10px 0 0;color:#dfe3ff;max-width:62ch}
-.credit{margin-top:12px;font-size:14px;color:#fff}.credit b{font-weight:700}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin-top:16px}
-.kpi{background:rgba(255,255,255,.12);border-radius:12px;padding:10px 12px}
-.kpi b{display:block;font:600 22px/1.15 Spectral,serif;color:#fff}.kpi span{font-size:13px;color:#dfe3ff}
+.top{background:var(--band);color:var(--on-band);padding:16px 0 22px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.brand svg{flex:none}
+.brand b{display:block;font:700 19px/1.1 var(--f-disp);letter-spacing:-.01em}
+.brand small{display:block;font-size:13px;color:var(--on-band-mute);margin-top:1px}
+.top h1{font-size:clamp(28px,5.4vw,44px);max-width:20ch}
+.top p{margin:10px 0 0;color:var(--on-band-mute);max-width:60ch}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 22px;margin-top:20px}
+.hero b{font:600 clamp(52px,11vw,76px)/.95 var(--f-disp);color:var(--on-band)}
+.hero span{flex:1 1 260px;max-width:52ch;color:var(--on-band);font-size:16px;padding-bottom:6px}
+.src{margin-top:14px;font-size:14px;color:var(--on-band-mute)}
+.brand{justify-content:space-between}.brand>div{display:flex;align-items:center;gap:10px}
+.tgl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid rgba(246,247,255,.45);color:var(--on-band);text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
+.tgl:hover{background:rgba(246,247,255,.12);color:var(--on-band)}
 </style>
 <header class="top"><div class="wrap">
-<h1>Board decides only about 6% of interview marks</h1>
-<p>CSE 2025 personality test scores from 134 transcripts, board by board. Filter, sort and slice to see each board's marking pattern.</p>
-<div class="credit">Analysis by <b>humblemodi</b> · Data from the <b>@csetranscripts</b> Telegram channel and the candidates who shared transcripts</div>
-<div class="kpis" id="kpis"></div>
+<div class="brand"><div><svg width="34" height="34" viewBox="0 0 34 34" role="img" aria-label="UPSC PT Forensics logo"><rect x="1" y="1" width="32" height="32" rx="7" fill="var(--on-band)"/><path d="M8 22v-4M12 22v-7M16 22v-10" stroke="var(--band)" stroke-width="2.6" stroke-linecap="round"/><circle cx="21" cy="14" r="5" fill="none" stroke="var(--band)" stroke-width="2.4"/><path d="m24.6 17.6 3.6 3.6" stroke="var(--band)" stroke-width="2.6" stroke-linecap="round"/></svg><div><b>UPSC PT Forensics</b><small>by humblemodi</small></div></div><a class="tgl" data-tg href="https://t.me/humblemodi" aria-label="Message humblemodi on Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5L19 7l-7.5 8.5L18 20z"/></svg>Message me</a></div>
+<h1>Your board decides only about 6% of your interview marks</h1>
+<p>CSE 2025 personality test scores from 134 shared transcripts, read board by board. Filter, sort and slice to see how each board marks.</p>
+<div class="hero" id="kpis"></div>
+<div class="src">Source: the @csetranscripts Telegram channel and the candidates who shared their transcripts.</div>
 </div></header>
 
 <style>
@@ -50,15 +60,15 @@ button,select,input{font:inherit;color:inherit}
 .bar .wrap{display:flex;gap:8px;align-items:center;padding-block:8px}
 .tabs{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 .tab{flex:none;border:0;background:none;padding:10px 12px;min-height:44px;border-radius:10px;color:var(--mute);font-weight:600;cursor:pointer}
-.tab[aria-selected=true]{background:var(--hisoft);color:var(--hi)}
+.tab[aria-selected=true]{background:var(--hisoft);color:var(--ink)}
 .fbtn{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600;cursor:pointer}
-.fbtn i{font-style:normal;background:var(--hi);color:#fff;border-radius:99px;padding:0 7px;margin-left:6px;font-size:13px}
+.fbtn i{font-style:normal;background:var(--hi);color:var(--on-hi);border-radius:99px;padding:0 7px;margin-left:6px;font-size:13px}
 .panel{border-bottom:1px solid var(--line);background:var(--soft)}
 .panel .wrap{padding-block:14px;display:grid;gap:14px}
 .grp h4{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{min-height:36px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
-.chip[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:#fff}
+.chip[aria-pressed=true]{background:var(--hi);border-color:var(--hi);color:var(--on-hi)}
 .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .inp{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:16px}
 .rng{display:flex;gap:8px;align-items:center}.rng .inp{width:90px}
@@ -99,9 +109,9 @@ main{padding:20px 0 40px}
 .med{position:absolute;top:2px;bottom:2px;width:3px;margin-left:-1.5px;background:var(--hi)}
 .dot{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--ink);opacity:.5}
 .dot.h{background:var(--hi);opacity:.9}.dot.l{background:var(--lo);opacity:.9}
-.bv{text-align:right;font:600 22px/1 Spectral,serif}.bv small{display:block;font:12px Inter,sans-serif;color:var(--mute);margin-top:3px}
+.bv{text-align:right;font:600 22px/1 var(--f-disp)}.bv small{display:block;font:13px var(--f-body);color:var(--mute);margin-top:3px}
 .axis{position:relative;height:18px;margin:6px 0 0}
-.axis span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--mute)}
+.axis span{position:absolute;transform:translateX(-50%);font-size:13px;color:var(--mute)}
 .axrow{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 64px;gap:12px;padding:0 8px}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
@@ -112,23 +122,26 @@ main{padding:20px 0 40px}
 <style>
 .hist{display:flex;align-items:flex-end;gap:8px;height:220px;padding-top:20px}
 .hb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%}
-.hb div{width:100%;border-radius:6px 6px 0 0;background:var(--mute)}
-.hb b{font-size:13px}.hb span{font-size:12px;color:var(--mute)}
+.hb div{width:100%;max-width:40px;border-radius:2px 2px 0 0;background:var(--mute)}
+.hb b{font-size:13px}.hb span{font-size:13px;color:var(--mute)}
 .slice{display:grid;gap:6px;margin-top:10px}
 .sr{display:grid;grid-template-columns:minmax(96px,170px) minmax(0,1fr) 108px;gap:10px;align-items:center;font-size:14px}
-.sr .t{height:22px;background:var(--soft);border-radius:5px;position:relative}
-.sr .f{position:absolute;inset:0 auto 0 0;background:var(--hi);border-radius:5px}
+.sr .t{height:18px;background:var(--soft);border-radius:2px;position:relative}
+.sr .f{position:absolute;inset:0 auto 0 0;background:var(--hi);border-radius:0 2px 2px 0}
 .sr em{font-style:normal;text-align:right;color:var(--mute)}.sr em b{color:var(--ink)}
 .card{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:8px;background:var(--bg)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card h3{font-size:21px}.card p{margin:0;font-size:15px}.card ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute);display:grid;gap:4px}
-.tag{font-size:13px;font-weight:600;color:var(--hi)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:40px}
+.ruled{padding:20px 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.ruled h3{font-size:20px}.ruled p{margin:0;font-size:15px}.ruled ul{margin:0;padding-left:18px;font-size:15px;color:var(--mute);display:grid;gap:4px}
+.qual{font-size:14px;color:var(--mute)}
+.card h3{font-size:20px}.card p{margin:0;font-size:15px}.card ul{margin:0;padding-left:18px;font-size:14px;color:var(--mute);display:grid;gap:4px}
+.tag{font-size:15px;color:var(--mute);margin:6px 0 0}
 .tc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
-.mk{align-self:start;font:600 30px/1 Spectral,serif;text-align:center;padding:10px 0;border-radius:12px;background:var(--soft)}
-.mk.h{background:var(--hisoft);color:var(--hi)}.mk.l{background:var(--losoft);color:var(--lo)}
+.mk{align-self:start;font:600 28px/1 var(--f-disp);text-align:center;padding:10px 0;border-radius:12px;background:var(--soft)}
+.mk.h{background:var(--hisoft)}.mk.l{background:var(--losoft)}
 .meta{font-size:13px;color:var(--mute)}.meta b{color:var(--ink)}
 .pills{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
-.pill{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.pill{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute)}
 .tc p{margin:4px 0 0;font-size:14px}.tc q{display:block;color:var(--mute);font-size:14px;margin-top:6px;font-style:italic}
 .tc ol{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
 .more{display:block;margin:20px auto 0;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--soft);font-weight:600;cursor:pointer}
@@ -138,7 +151,7 @@ main{padding:20px 0 40px}
 .calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;margin:12px 0}
 .calc label{font-size:13px;color:var(--mute);display:grid;gap:4px}
 .ybtn{display:flex;gap:6px}
-.stat div{background:var(--soft);border-radius:10px;padding:10px 12px}.stat b{display:block;font:600 24px/1.1 Spectral,serif}.stat span{font-size:12px;color:var(--mute)}
+.stat div{background:var(--soft);border-radius:10px;padding:10px 12px}.stat b{display:block;font:600 24px/1.1 var(--f-disp)}.stat span{font-size:13px;color:var(--mute)}
 </style>
 
 <style>
@@ -149,7 +162,7 @@ footer p{margin:0 0 10px;max-width:75ch}footer b{color:var(--ink)}
 <p><b>How this was made.</b> Every post on the @csetranscripts Telegram channel was scanned. 139 CSE 2025 transcripts carried a PT score; 5 duplicates were removed, leaving 134. Boards were read from each transcript, and split posts were joined. Tags such as "cordial" come from the candidates' own words. Names and ranks are removed from transcript summaries.</p>
 <p><b>Official marks.</b> UPSC's "List of recommended candidates" with written (W_TOTAL) and personality test (PT_MARKS) marks: CSE 2025 (958 candidates, released 10 March 2026) and CSE 2024 (1,009 candidates including PwBD reserve list). Names and roll numbers are not shown here. These cover only selected candidates, so not-recommended scores are missing.</p>
 <p><b>Limits.</b> Self-reported and voluntary, so not a random sample. Boards have 3 to 25 transcripts each, and differences under about 10 marks are within noise. Background and optional are read from the text and can be missing. The channel's CSE 2024 transcripts had no marks.</p>
-<p>Analysis: <b>humblemodi</b> · Data: <b>@csetranscripts</b> Telegram channel</p>
+<p><b>UPSC PT Forensics</b>, built by <b>humblemodi</b>. Feedback or corrections: <a data-tg href="https://t.me/humblemodi">t.me/humblemodi</a> on Telegram. Transcript data: <b>@csetranscripts</b> Telegram channel.</p>
 </div></footer>
 <script>
 {
@@ -176,11 +189,11 @@ const PAT=[
 ["Work experience helps a little","With work experience: 184 average, 23% at 200+. Without: 180, 13%. Law (191) and Agri/Vet (187) backgrounds led; engineering (179) and medicine (180) sat lower.","Sociology optional 177 (n=22); PSIR 184 but polarised."],
 ["Slot and session barely matter","Forenoon 184, afternoon 182. Last-to-go had the highest median (189). No last-slot penalty.","Order known for 68 transcripts."],
 ["Mock brand does not show in marks","Candidates who mentioned Samkalp averaged 183 vs 180 without; a Vidyapeeth O2O 184 vs 181.","Most said no real question matched their mocks."],
-["Mains decides the rank","170 still became AIR 132; 209 became AIR 57; 190 was not recommended.","215 → AIR 271 · 210 → AIR 231 · 185 → AIR 723 · 195 → AIR 873."]];
+["Mains decides the rank","170 still became AIR 132; 209 became AIR 57; 190 was not recommended.","215 marks got AIR 271, 210 got AIR 231, 185 got AIR 723, 195 got AIR 873."]];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined?Telegram.WebApp:null;
 const hap=()=>{try{tg&&tg.HapticFeedback.selectionChanged()}catch(e){}};
-if(tg){try{tg.ready();tg.expand();if(tg.colorScheme)document.documentElement.dataset.theme=tg.colorScheme;tg.setHeaderColor&&tg.setHeaderColor('#1d2bd8')}catch(e){}}
+if(tg){try{tg.ready();tg.expand();if(tg.colorScheme)document.documentElement.dataset.theme=tg.colorScheme;tg.setHeaderColor&&tg.setHeaderColor('#1a27c4')}catch(e){}}
 const uniq=(k)=>[...new Set(D.flatMap(d=>Array.isArray(d[k])?d[k]:[d[k]]).filter(Boolean))];
 const boards=uniq('b').sort((a,b)=>a.startsWith('Unknown')-b.startsWith('Unknown')||a.localeCompare(b));
 const F={b:new Set(),mo:new Set(),s:new Set(),w:new Set(),bg:new Set(),op:new Set(),min:140,max:215,q:''};
@@ -189,22 +202,22 @@ const lbl={FN:'Forenoon',AN:'Afternoon'};
 for(const k in opts){const el=document.getElementById('f-'+k);el.innerHTML=opts[k].map(v=>`<button class="chip" aria-pressed="false" data-k="${k}" data-v="${esc(v)}">${esc(lbl[v]||v)}</button>`).join('')}
 const pass=d=>(!F.b.size||F.b.has(d.b))&&(!F.mo.size||F.mo.has(d.mo))&&(!F.s.size||F.s.has(d.s))&&(!F.w.size||F.w.has(d.w?'Yes':'No'))&&(!F.bg.size||d.bg.some(x=>F.bg.has(x)))&&(!F.op.size||F.op.has(d.op))&&d.m>=F.min&&d.m<=F.max&&(!F.q||(d.daf+' '+d.ex+' '+d.q.join(' ')+' '+d.b).toLowerCase().includes(F.q));
 const st=v=>{v=[...v].sort((a,b)=>a-b);const n=v.length;if(!n)return null;const q=p=>v[Math.min(n-1,Math.round(p*(n-1)))];const mean=v.reduce((a,b)=>a+b,0)/n;return{n,mean,med:n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2,min:v[0],max:v[n-1],q1:q(.25),q3:q(.75),sd:Math.sqrt(v.reduce((a,b)=>a+(b-mean)**2,0)/n),hi:v.filter(x=>x>=200).length/n,lo:v.filter(x=>x<=165).length/n,v}};
-const pc=x=>Math.round(x*100)+'%',f1=x=>x.toFixed(1).replace(/\.0$/,'');
+const pcx=0;const pc=x=>Math.round(x*100)+'%',f1=x=>x.toFixed(1).replace(/\.0$/,'');
 const pos=x=>((x-135)/(220-135)*100).toFixed(1)+'%';
 const TABS=[['boards','Boards'],['slice','Slice and compare'],['patterns','Patterns'],['transcripts','Transcripts'],['official','Official marks']];
 let oy='2025',myT=950,view='boards',sortB='mean',sliceK='mo',sortT='hi',shown=25,detail=null;
 document.getElementById('tabs').innerHTML=TABS.map(([k,t])=>`<button class="tab" role="tab" id="t-${k}" data-t="${k}">${t}</button>`).join('');
-function kpis(rows){const s=st(rows.map(d=>d.m));document.getElementById('kpis').innerHTML=s?[[s.n,'Transcripts in view'],[f1(s.med),'Median marks'],[`${s.q1} to ${s.q3}`,'Middle 50%'],[pc(s.hi),'At 200 or more'],[pc(s.lo),'At 165 or less']].map(([a,b])=>`<div class="kpi"><b>${a}</b><span>${b}</span></div>`).join(''):'<div class="kpi"><b>0</b><span>No transcripts match</span></div>'}
+function kpis(rows){const s=st(rows.map(d=>d.m));document.getElementById('kpis').innerHTML=s?`<b>${f1(s.med)}</b><span>Median interview marks across ${s.n} transcript${s.n>1?'s':''} in view. The middle half scored ${s.q1} to ${s.q3}; ${pc(s.hi)} reached 200 and ${pc(s.lo)} stayed at 165 or below.</span>`:'<span>No transcripts match these filters.</span>'}
 function strip(name,s,sub){return`<button class="brow" data-board="${esc(name)}"><div class="bn">${esc(name)}<small>${sub}</small></div><div class="trk" aria-label="${esc(name)}: median ${f1(s.med)}, range ${s.min} to ${s.max}"><div class="iqr" style="left:${pos(s.q1)};width:calc(${pos(s.q3)} - ${pos(s.q1)})"></div><div class="med" style="left:${pos(s.med)}"></div>${s.v.map(x=>`<div class="dot ${x>=200?'h':x<=165?'l':''}" style="left:${pos(x)}"></div>`).join('')}</div><div class="bv">${f1(s.med)}<small>median</small></div></button>`}
 const axis=`<div class="axrow"><div></div><div class="axis">${[140,150,160,170,180,190,200,210].map(t=>`<span style="left:${pos(t)}">${t}</span>`).join('')}</div><div></div></div>`;
-const legend=`<div class="legend"><span><i style="background:var(--hi)"></i>200 and above</span><span><i style="background:var(--lo)"></i>165 or below</span><span><i style="background:var(--hisoft);border-radius:2px"></i>Middle 50%</span><span>Line: median · tap a board for its pattern</span></div>`;
+const legend=`<div class="legend"><span><i style="background:var(--hi)"></i>200 and above</span><span><i style="background:var(--lo)"></i>165 or below</span><span><i style="background:var(--hisoft);border-radius:2px"></i>Middle 50%</span><span>Line: median. Tap a board for its pattern.</span></div>`;
 function vBoards(rows){
  if(detail)return vDetail(rows);
  const g={};rows.forEach(d=>(g[d.b]=g[d.b]||[]).push(d.m));
  const key={mean:s=>-s.mean,med:s=>-s.med,hi:s=>-s.hi,lo:s=>-s.lo,sd:s=>-s.sd,n:s=>-s.n}[sortB];
  const list=Object.entries(g).map(([b,v])=>[b,st(v)]).sort((a,b)=>key(a[1])-key(b[1]));
  return`<div class="vh"><div><h2>Board-wise marks</h2><p>Each dot is one candidate. Sort to compare boards on different measures.</p></div><label>Sort by <select class="sel" id="sortB">${[['mean','Average'],['med','Median'],['hi','% at 200+'],['lo','% at 165 or below'],['sd','Spread (SD)'],['n','Sample size']].map(([k,t])=>`<option value="${k}"${k===sortB?' selected':''}>${t}</option>`).join('')}</select></label></div>`+
- (list.length?list.map(([b,s])=>strip(b,s,`n=${s.n} · avg ${f1(s.mean)} · ${pc(s.hi)} at 200+ · SD ${f1(s.sd)}`)).join('')+axis+legend:'<div class="empty">No transcripts match these filters.</div>')}
+ (list.length?list.map(([b,s])=>strip(b,s,`${s.n} transcripts, average ${f1(s.mean)}, ${pc(s.hi)} at 200+`)).join('')+axis+legend:'<div class="empty">No transcripts match these filters.</div>')}
 function hist(v){const bins=[140,150,160,170,180,190,200,210];const c=bins.map(b=>v.filter(x=>x>=b&&x<b+10).length);const mx=Math.max(1,...c);return`<div class="hist">${bins.map((b,i)=>`<div class="hb"><b>${c[i]}</b><div style="height:${(c[i]/mx*160).toFixed(0)}px;background:${b>=200?'var(--hi)':b<160?'var(--lo)':'var(--mute)'}"></div><span>${b}s</span></div>`).join('')}</div>`}
 function vDetail(rows){const all=D.filter(d=>d.b===detail),inF=rows.filter(d=>d.b===detail);const s=st(all.map(d=>d.m));const p=BP[detail]||['','',[]];
  return`<button class="back" id="back">← All boards</button><div class="vh"><div><h2>${esc(detail)}</h2><p class="tag">${esc(p[0])}</p></div></div>
@@ -216,14 +229,14 @@ const SL={mo:['Interview month',d=>d.mo||'Unknown'],s:['Session',d=>lbl[d.s]||'U
 function vSlice(rows){const [t,fn]=SL[sliceK];const g={};rows.forEach(d=>{[].concat(fn(d)).forEach(k=>(g[k]=g[k]||[]).push(d.m))});
  const list=Object.entries(g).map(([k,v])=>[k,st(v)]).sort((a,b)=>b[1].mean-a[1].mean);const mx=Math.max(...list.map(x=>x[1].mean),1);
  const s=st(rows.map(d=>d.m));
- return`<div class="vh"><div><h2>Slice and compare</h2><p>Average marks for the filtered transcripts, split by any factor. Bars start at 150 to show differences.</p></div><label>Split by <select class="sel" id="sliceK">${Object.entries(SL).map(([k,[t]])=>`<option value="${k}"${k===sliceK?' selected':''}>${t}</option>`).join('')}</select></label></div>
- <div class="slice">${list.map(([k,s])=>`<div class="sr"><span>${esc(k)}</span><div class="t"><div class="f" style="width:${Math.max(2,(s.mean-150)/(Math.max(mx,200)-150)*100).toFixed(1)}%"></div></div><em><b>${f1(s.mean)}</b> · n=${s.n}</em></div>`).join('')||'<div class="empty">No transcripts match.</div>'}</div>
+ return`<div class="vh"><div><h2>Slice and compare</h2><p>Average marks for the filtered transcripts, split by any factor; the count is in brackets. Bars start at 150 so small differences show.</p></div><label>Split by <select class="sel" id="sliceK">${Object.entries(SL).map(([k,[t]])=>`<option value="${k}"${k===sliceK?' selected':''}>${t}</option>`).join('')}</select></label></div>
+ <div class="slice">${list.map(([k,s])=>`<div class="sr"><span>${esc(k)}</span><div class="t"><div class="f" style="width:${Math.max(2,(s.mean-150)/(Math.max(mx,200)-150)*100).toFixed(1)}%"></div></div><em><b>${f1(s.mean)}</b> (${s.n})</em></div>`).join('')||'<div class="empty">No transcripts match.</div>'}</div>
  <p class="meta" style="margin-top:10px">Groups under 5 transcripts are noisy. A candidate with two backgrounds counts in both.</p>
  <h3 style="margin:28px 0 0">Distribution of the filtered set</h3>${s?hist(s.v):''}`}
-function vPatterns(){return`<div class="vh"><div><h2>10 patterns across all boards</h2><p>Drawn from all 134 transcripts; filters don't change these.</p></div></div><div class="cards">${PAT.map((p,i)=>`<div class="card"><span class="tag">Pattern ${i+1}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><p class="meta">${esc(p[2])}</p></div>`).join('')}</div>
- <div class="vh" style="margin-top:32px"><div><h2>Board personalities</h2><p>Tap a board in the Boards view for its full breakdown.</p></div></div><div class="cards">${boards.filter(b=>!b.startsWith('Unknown')).map(b=>`<div class="card"><span class="tag">${esc(BP[b][0])}</span><h3>${esc(b)}</h3><p>${esc(BP[b][1])}</p><ul>${BP[b][2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`}
-function tcard(d){const c=d.m>=200?'h':d.m<=165?'l':'';const meta=[d.mo,lbl[d.s],d.o?('Order '+(d.o>=6?'last':d.o)):'',d.du?Math.round(d.du)+' min':''].filter(Boolean).join(' · ');
- return`<div class="tc"><div class="mk ${c}">${d.m}</div><div><div class="meta"><b>${esc(d.b)}</b>${meta?' · '+esc(meta):''}</div><div class="pills">${d.bg.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}${d.op!=='Not stated'?`<span class="pill">${esc(d.op)} optional</span>`:''}${d.w?'<span class="pill">Work ex</span>':''}${d.h?'<span class="pill">Hindi medium</span>':''}${d.nr?'<span class="pill">Not recommended</span>':''}</div>${d.daf?`<p><b>DAF:</b> ${esc(d.daf)}</p>`:''}${d.q.length?`<ol>${d.q.map(x=>`<li>${esc(x.replace(/^q\s?\d+\s*[.):-]?\s*/i,''))}</li>`).join('')}</ol>`:''}${d.ex?`<q>${esc(d.ex)}</q>`:''}</div></div>`}
+function vPatterns(){return`<div class="vh"><div><h2>10 patterns across all boards</h2><p>Drawn from all 134 transcripts; filters don't change these.</p></div></div><div class="cards">${PAT.map(p=>`<div class="ruled"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><p class="qual">${esc(p[2])}</p></div>`).join('')}</div>
+ <div class="vh" style="margin-top:32px"><div><h2>Board personalities</h2><p>Tap a board in the Boards view for its full breakdown.</p></div></div><div class="cards">${boards.filter(b=>!b.startsWith('Unknown')).map(b=>`<div class="ruled"><h3>${esc(b)}</h3><p class="qual">${esc(BP[b][0])}</p><p>${esc(BP[b][1])}</p><ul>${BP[b][2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`}
+function tcard(d){const c=d.m>=200?'h':d.m<=165?'l':'';const meta=[d.mo,lbl[d.s],d.o?(d.o>=6?'went in last':'went in '+d.o+(['st','nd','rd'][d.o-1]||'th')):'',d.du?Math.round(d.du)+' min':''].filter(Boolean).join(', ');
+ return`<div class="tc"><div class="mk ${c}">${d.m}</div><div><div class="meta"><b>${esc(d.b)}</b>${meta?', '+esc(meta):''}</div><div class="pills">${d.bg.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}${d.op!=='Not stated'?`<span class="pill">${esc(d.op)} optional</span>`:''}${d.w?'<span class="pill">Work ex</span>':''}${d.h?'<span class="pill">Hindi medium</span>':''}${d.nr?'<span class="pill">Not recommended</span>':''}</div>${d.daf?`<p><b>DAF:</b> ${esc(d.daf)}</p>`:''}${d.q.length?`<ol>${d.q.map(x=>`<li>${esc(x.replace(/^q\s?\d+\s*[.):-]?\s*/i,''))}</li>`).join('')}</ol>`:''}${d.ex?`<q>${esc(d.ex)}</q>`:''}</div></div>`}
 function vTrans(rows){const k={hi:(a,b)=>b.m-a.m,lo:(a,b)=>a.m-b.m,b:(a,b)=>a.b.localeCompare(b.b)||b.m-a.m}[sortT];const r=[...rows].sort(k);
  return`<div class="vh"><div><h2>Transcripts</h2><p>${r.length} match. Opening questions, DAF keywords and the candidate's own line on the experience.</p></div><label>Sort <select class="sel" id="sortT"><option value="hi"${sortT==='hi'?' selected':''}>Marks, high to low</option><option value="lo"${sortT==='lo'?' selected':''}>Marks, low to high</option><option value="b"${sortT==='b'?' selected':''}>Board</option></select></label></div>${r.slice(0,shown).map(tcard).join('')||'<div class="empty">No transcripts match these filters.</div>'}${r.length>shown?`<button class="more" id="more">Show more (${r.length-shown} left)</button>`:''}`}
 
@@ -242,9 +255,9 @@ function vOfficial(){const R=O[oy];const P=R.map(r=>r[3]),W=R.map(r=>r[2]);const
  <div class="stat">${[[R.length,'Recommended'],[f1(s.mean),'Average PT'],[f1(s.med),'Median PT'],[`${s.min} to ${s.max}`,'PT range'],[pc(s.hi),'PT 200+'],[pc(s.lo),'PT 165 or below']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>
  <div class="card"><h3>The interview spreads marks far less than Mains</h3><p>Written marks of selected candidates spread about ${f1(sw.sd)} marks (SD); interview marks about ${f1(s.sd)}. Mains moves rank roughly ${(sw.sd/s.sd).toFixed(1)} times as much. ${oy==='2025'?'CSE 2025 interviews were more generous than CSE 2024 (average 184 vs 178).':'CSE 2024 interviews were stricter than CSE 2025 (average 178 vs 184).'}</p></div>
  <h3 style="margin:24px 0 0">Interview marks distribution</h3>${hist(P.filter(x=>x>=140).concat([]))}<p class="meta">${P.filter(x=>x<140).length} candidates scored below 140 (not shown in bars).</p>
- <h3 style="margin:24px 0 8px">Average interview marks by rank band</h3><div class="slice">${bands.map(([a,b])=>{const[p,w,n]=band(a,b);return`<div class="sr"><span>AIR ${a} to ${b}</span><div class="t"><div class="f" style="width:${((p-165)/(200-165)*100).toFixed(1)}%"></div></div><em><b>${f1(p)}</b> · W ${Math.round(w)}</em></div>`}).join('')}</div>
+ <h3 style="margin:24px 0 8px">Average interview marks by rank band</h3><div class="slice">${bands.map(([a,b])=>{const[p,w,n]=band(a,b);return`<div class="sr"><span>AIR ${a} to ${b}</span><div class="t"><div class="f" style="width:${((p-165)/(200-165)*100).toFixed(1)}%"></div></div><em><b>${f1(p)}</b>, W ${Math.round(w)}</em></div>`}).join('')}</div>
  <p class="meta" style="margin-top:6px">Toppers get somewhat better interview marks, but the written gap between bands is several times larger.</p>
- <h3 style="margin:24px 0 8px">Average interview marks by category</h3><div class="slice">${cats.map(([c,s])=>`<div class="sr"><span>${c}</span><div class="t"><div class="f" style="width:${((s.mean-165)/(200-165)*100).toFixed(1)}%"></div></div><em><b>${cs(s)}</b> · n=${s.n}</em></div>`).join('')}</div>
+ <h3 style="margin:24px 0 8px">Average interview marks by category</h3><div class="slice">${cats.map(([c,s])=>`<div class="sr"><span>${c}</span><div class="t"><div class="f" style="width:${((s.mean-165)/(200-165)*100).toFixed(1)}%"></div></div><em><b>${cs(s)}</b> (${s.n})</em></div>`).join('')}</div>
  <h3 style="margin:24px 0 8px">Written vs interview, every selected candidate</h3>
  <svg class="sc" viewBox="0 0 420 292" role="img" aria-label="Scatter of written marks against interview marks for CSE ${oy} recommended candidates">${yt}${xt}${pts}</svg><p class="meta">Each dot is a selected candidate. Across: written marks (from 650). Up: interview marks. Blue: AIR 1 to 100. Almost no slope: a strong interview does not follow from strong Mains, and vice versa.</p>
  <h3 style="margin:28px 0 4px">What is 10 interview marks worth?</h3><p class="meta">Enter a final total (written + interview) to see the CSE ${oy} rank it would have got, and the jump from 10 or 20 more interview marks.</p>
@@ -264,6 +277,7 @@ fb.addEventListener('click',()=>{pn.hidden=!pn.hidden;fb.setAttribute('aria-expa
 const num=(id,k)=>document.getElementById(id).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(!isNaN(v)){F[k]=v;render()}});num('mmin','min');num('mmax','max');
 document.getElementById('q').addEventListener('input',e=>{F.q=e.target.value.trim().toLowerCase();shown=25;render()});
 document.getElementById('reset').addEventListener('click',()=>{for(const k of ['b','mo','s','w','bg','op'])F[k].clear();F.min=140;F.max=215;F.q='';document.getElementById('mmin').value=140;document.getElementById('mmax').value=215;document.getElementById('q').value='';document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));render()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-tg]');if(a&&tg){try{tg.openTelegramLink(a.href);e.preventDefault()}catch(err){}}});
 const M=document.getElementById('main');
 M.addEventListener('click',e=>{const y=e.target.closest('[data-oy]');if(y){oy=y.dataset.oy;hap();render();return}const b=e.target.closest('[data-board]');if(b){hap();detail=b.dataset.board;render();const bt=document.querySelector('.bar').offsetTop;if(window.scrollY>bt)window.scrollTo({top:bt});return}
  if(e.target.id==='back'){detail=null;render();return}if(e.target.id==='more'){shown+=25;render()}});
