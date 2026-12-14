@@ -34,6 +34,7 @@ button{cursor:pointer}
 .tg:active{transform:scale(.97)}
 .top h1{font-size:clamp(34px,9vw,54px);margin:26px 0 8px;max-width:14ch}
 .lede{color:var(--mute);font-size:15.5px}
+.lede b{color:var(--text);background:var(--bone2);padding:2px 8px;border-radius:6px;font-weight:700}
 .top.mini h1,.top.mini .lede,.top.mini .car,.top.mini .tuner,.top.mini .tcap,.top.mini .arw,.top.mini .rankn{display:none}
 .rankn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border:1.5px dashed #c9bda8;border-radius:14px;background:transparent;font-weight:700;font-size:15.5px;color:var(--text)}
 .rankn:active{background:var(--bone2)}
@@ -42,7 +43,7 @@ button{cursor:pointer}
 <header class="top"><div class="w">
 <div class="bar1">
 <a class="logo" href="#boards" aria-label="UPSC PT Forensics, by humblemodi"><svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><ellipse cx="23" cy="17" rx="20" ry="12.5" fill="none" stroke="#d62a1e" stroke-width="3.4" transform="rotate(-9 23 17)"/><text x="23" y="24" font-family="Rethink Sans,sans-serif" font-weight="800" font-size="16" fill="#1d1c1a" text-anchor="middle">PT</text></svg><span><b>UPSC PT Forensics</b><small>by humblemodi</small></span></a>
-<a class="tg" href="#add" id="addtop"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your marks</a>
+<nav class="dnav" id="dnav" aria-label="Sections"></nav><a class="tg" href="#add" id="addtop"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your marks</a>
 </div>
 <h1 id="h1">How does your board mark?</h1>
 <p class="lede" id="lede"></p>
@@ -298,6 +299,31 @@ details.opt .in{display:grid;gap:16px;padding-top:8px}
 .apply .p{background:var(--coal);color:var(--on-c)}
 .apply .s2{background:none}
 .warnp{font-size:15.5px;display:grid;gap:10px}
+
+.dnav{display:none}
+@media (min-width:900px){
+ .w{max-width:1120px}
+ .sec .w{max-width:880px}
+ body{padding-bottom:0}
+ .nav{display:none}
+ .dnav{display:flex;gap:4px;margin-left:auto;margin-right:12px}
+ .dnav button{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:none;font-weight:600;font-size:15px;color:var(--mute)}
+ .dnav button:hover{background:var(--bone2);color:var(--text)}
+ .dnav button[aria-current=page]{background:var(--coal);color:var(--bone)}
+ .top{padding-top:18px}
+ .top h1{font-size:60px;max-width:none;margin-top:34px}
+ .car{max-width:1120px;margin:0 auto;padding:22px 18px;scroll-padding-inline:18px;-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+ .card{width:calc((min(1120px,100vw) - 36px - 24px)/3);height:220px;scroll-snap-align:start}
+ .tuner{height:80px}
+ .tcap,.key2{max-width:none}
+ .arw{justify-content:flex-end;margin-top:8px}
+ .rankn{max-width:420px;margin-left:0}
+ .paths{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .path{min-height:84px}
+ details.all summary{max-width:none}
+ .sheet{left:50%;right:auto;width:min(780px,96vw);transform:translate(-50%,100%);border-radius:24px 24px 0 0}
+ .sheet.on{transform:translate(-50%,0)}
+}
 </style>
 <div class="scrim" id="scrim" hidden></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sht" hidden><div class="sh"><h2 id="sht"></h2><button class="close" id="shx" aria-label="Close">✕</button></div><div class="sb" id="shb"></div></div>
@@ -350,9 +376,9 @@ function groups(rows){const g={};rows.forEach(d=>{if(!d.b.startsWith('Unknown'))
 /* hero carousel + tuner */
 let G=[],cur=0;
 function scale(){let h='';for(let x=140;x<=220;x+=5){const big=x%20===0;h+=`<div class="tick ${big||x%10===0?'tk2':''}" style="left:${pos(x)}">${big?`<em>${x}</em>`:''}</div>`}$('scale').innerHTML=h}
-function hero(rows){const s=st(rows.map(d=>d.m));$('lede').innerHTML=s?`Real marks from ${s.n} candidates who faced these boards. Swipe to find yours. <button id="why">How reliable is this?</button>`:'No interviews match your filters.';
+function hero(rows){const s=st(rows.map(d=>d.m));$('lede').innerHTML=s?`<b>CSE 2025 only</b> (interviews held Dec 2025 to Feb 2026). Real marks from ${s.n} candidates. Swipe or use the arrows to find your board. <button id="why">How reliable is this?</button>`:'No interviews match your filters.';
  G=groups(rows);
- $('car').innerHTML=G.map(([b,s],i)=>{const p=BP[b]||['',[]];return`<button class="card" data-i="${i}" aria-label="${esc(b)}, typical score ${Math.round(s.med)}. Tap to flip."><div class="face" style="background:${colOf(b)}"><div class="bn">${esc(b)}</div><div class="bs">${s.n} interviews shared</div><div class="bm"><b>${Math.round(s.med)}</b><span>typical score<br>${pc(s.hi)} got 200+</span></div></div><div class="face back"><div class="bn">${esc(p[0])}</div><ul>${p[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="open" data-open="${esc(b)}">See all details</span></div></button>`}).join('')||'<div class="w empty">No boards match.</div>';
+ $('car').innerHTML=G.map(([b,s],i)=>{const p=BP[b]||['',[]];return`<button class="card" data-i="${i}" aria-label="${esc(b)}, typical score ${Math.round(s.med)}. Tap to flip."><div class="face" style="background:${colOf(b)}"><div class="bn">${esc(b)}</div><div class="bs">CSE 2025, ${s.n} interviews shared</div><div class="bm"><b>${Math.round(s.med)}</b><span>typical score<br>${pc(s.hi)} got 200+</span></div></div><div class="face back"><div class="bn">${esc(p[0])}</div><ul>${p[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="open" data-open="${esc(b)}">See all details</span></div></button>`}).join('')||'<div class="w empty">No boards match.</div>';
  cur=Math.min(cur,Math.max(0,G.length-1));tune(cur)}
 function tune(i){const g=G[i];if(!g){$('needle').style.left='50%';$('tdots').innerHTML='';$('tcap').innerHTML='';return}const[b,s]=g;
  $('needle').style.left=`calc(14px + (100% - 28px) * ${(Math.max(0,Math.min(1,(s.med-140)/80))).toFixed(4)})`;
@@ -465,11 +491,13 @@ async function loadComm(){if(!live())return;try{const r=await fetch(SB.url+'/res
 /* nav + render */
 const NAV=[['boards','Boards','<path d="M4 6h16M4 12h10M4 18h6"/>'],['compare','Compare','<path d="M8 4v16M16 4v16M4 9h8M12 15h8"/>'],['insights','Findings','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.5 1-2.1A6 6 0 0 0 12 3z"/>'],['official','Official','<path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6"/>'],['add','Add yours','<path d="M12 6v12M6 12h12"/>']];
 let view='boards';
+$('dnav').innerHTML=NAV.filter(n=>n[0]!=='add').map(([k,t])=>`<button data-v="${k}">${t}</button>`).join('');
+$('dnav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){hap();go(b.dataset.v)}});
 $('nav').innerHTML=NAV.map(([k,t,p])=>`<button data-v="${k}" class="${k==='add'?'plus':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>${t}</button>`).join('');
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){hap();go(b.dataset.v)}});
 function go(v){view=v;try{history.replaceState(null,'','#'+v)}catch(e){}render();window.scrollTo({top:0,behavior:'smooth'})}
 function render(){const rows=D.filter(d=>pass(d));
- for(const[k]of NAV){$('v-'+k).hidden=k!==view;document.querySelector(`[data-v=${k}]`).setAttribute('aria-current',k===view?'page':'false')}
+ for(const[k]of NAV){$('v-'+k).hidden=k!==view;document.querySelectorAll(`[data-v=${k}]`).forEach(x=>x.setAttribute('aria-current',k===view?'page':'false'))}
  hero(rows);tools();league();document.querySelector('.top').classList.toggle('mini',view!=='boards');
  if(view==='compare')compare(rows);if(view==='insights')insights();if(view==='official')official();if(view==='add')addView()}
 document.addEventListener('click',e=>{const ad=e.target.closest('#addtop');if(ad){e.preventDefault();hap('medium');go('add');return}const a=e.target.closest('a[data-tg]');if(a&&tg){try{tg.openTelegramLink(a.href);e.preventDefault()}catch(x){}}});
