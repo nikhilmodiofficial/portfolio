@@ -34,7 +34,9 @@ button{cursor:pointer}
 .tg:active{transform:scale(.97)}
 .top h1{font-size:clamp(34px,9vw,54px);margin:26px 0 8px;max-width:14ch}
 .lede{color:var(--mute);font-size:15.5px}
-.top.mini h1,.top.mini .lede,.top.mini .car,.top.mini .tuner,.top.mini .tcap,.top.mini .arw{display:none}
+.top.mini h1,.top.mini .lede,.top.mini .car,.top.mini .tuner,.top.mini .tcap,.top.mini .arw,.top.mini .rankn{display:none}
+.rankn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:12px;border:1.5px dashed #c9bda8;border-radius:14px;background:transparent;font-weight:700;font-size:15.5px;color:var(--text)}
+.rankn:active{background:var(--bone2)}
 .lede button{background:none;border:0;padding:0;color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 </style>
 <header class="top"><div class="w">
@@ -47,7 +49,7 @@ button{cursor:pointer}
 </div>
 <div class="car" id="car" aria-label="Boards, swipe to browse"></div>
 <div class="w"><div class="tuner" id="tuner" aria-hidden="true"><div class="scale" id="scale"></div><div class="needle" id="needle"></div><div class="tdots" id="tdots"></div></div>
-<div class="tcap" id="tcap"></div><div class="arw"><button id="prev" aria-label="Previous board"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button id="next" aria-label="Next board"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div>
+<div class="tcap" id="tcap"></div><div class="key2"><span><i style="background:var(--green-l)"></i>got 200+</span><span><i style="background:var(--red)"></i>got 165 or less</span><span><i style="background:var(--red);width:3px;border-radius:1px"></i>needle = typical score</span></div><div class="arw"><button id="prev" aria-label="Previous board"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button id="next" aria-label="Next board"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div><button class="rankn" id="rankn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>See all 9 boards ranked by marks</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
 </header>
 
 <style>
@@ -75,6 +77,11 @@ button{cursor:pointer}
 .tdots i.h{background:var(--green-l);opacity:.95}.tdots i.l{background:var(--red);opacity:.85}
 .tcap{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--mute);padding:8px 2px 0}
 .tcap b{color:var(--text);font-weight:700}
+.tcap .lg{display:inline-flex;align-items:center;gap:6px}
+.tcap .lg i{width:10px;height:10px;border-radius:50%;background:var(--coal);opacity:.55}
+.key2{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);padding-top:6px}
+.key2 i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.top.mini .key2{display:none}
 .arw{display:flex;justify-content:center;gap:10px;margin-top:10px}
 .arw button{width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
 @media (hover:none){.arw{display:none}}
@@ -85,7 +92,10 @@ button{cursor:pointer}
 .path.hot small,.path.hot svg{color:#ffd9d3}
 .path small{display:block;font-weight:400;font-size:13.5px;color:var(--mute)}
 .path svg{flex:none;color:var(--mute)}
-details.all summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:700;border-top:1px solid var(--line)}
+details.all{margin-top:10px}
+details.all summary{list-style:none;cursor:pointer;min-height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:16.5px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+details.all summary small{display:block;font-weight:400;font-size:13.5px;color:var(--mute)}
+details.all[open] summary{margin-bottom:10px}
 details.all summary::-webkit-details-marker{display:none}
 details.all[open] summary svg{transform:rotate(180deg)}
 details.all summary svg{transition:transform .3s var(--ease)}
@@ -139,9 +149,9 @@ main{padding:0 0 24px}
 <button class="path" data-go="insights"><span>What affects your marks<small>10 quick findings</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 <button class="path hot" data-go="add"><span>Add your marks<small>Help next year's candidates. No name needed.</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 </div>
-<details class="all"><summary>All boards, ranked by marks<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+<details class="all" id="allb"><summary><span>All boards, ranked by marks<small>Who gives the highest marks, at a glance</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="tools2" id="tools"></div><div class="league" id="board-list"></div></details>
-<p class="hint">Data: @csetranscripts Telegram channel and UPSC. Made by <b style="color:var(--text)">humblemodi</b>. <a data-tg href="https://t.me/humblemodi" style="color:var(--text);font-weight:600">Message me on Telegram</a></p>
+<p class="hint">Data: <a data-tg href="https://t.me/csetranscripts" style="color:var(--text);font-weight:600">@csetranscripts</a> Telegram channel and UPSC. Made by <b style="color:var(--text)">humblemodi</b>. <a data-tg href="https://t.me/humblemodi" style="color:var(--text);font-weight:600">Message me on Telegram</a></p>
 </div></section>
 
 <style>
@@ -347,21 +357,22 @@ function hero(rows){const s=st(rows.map(d=>d.m));$('lede').innerHTML=s?`Real mar
 function tune(i){const g=G[i];if(!g){$('needle').style.left='50%';$('tdots').innerHTML='';$('tcap').innerHTML='';return}const[b,s]=g;
  $('needle').style.left=`calc(14px + (100% - 28px) * ${(Math.max(0,Math.min(1,(s.med-140)/80))).toFixed(4)})`;
  $('tdots').innerHTML=s.v.map((x,j)=>`<i class="${cls(x)}" style="left:${pos(x)};top:${(j%3)*0}px"></i>`).join('');
- $('tcap').innerHTML=`<span><b>${esc(b)}</b></span><span>one dot = one candidate</span>`}
+ $('tcap').innerHTML=`<span><b>${esc(b)}</b></span><span class="lg"><i></i><b>1 dot = 1 candidate</b></span>`}
 let st0;$('car').addEventListener('scroll',()=>{clearTimeout(st0);st0=setTimeout(()=>{const c=$('car');const mid=c.scrollLeft+c.clientWidth/2;let best=0,bd=1e9;[...c.children].forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-mid);if(d<bd){bd=d;best=i}});if(best!==cur){cur=best;tune(cur);hap()}},60)},{passive:true});
 const step=d=>{const c=$('car');const i=Math.max(0,Math.min(c.children.length-1,cur+d));c.children[i]&&c.children[i].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('car').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){step(1);e.preventDefault()}if(e.key==='ArrowLeft'){step(-1);e.preventDefault()}});
 $('car').addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){window.scrollBy({top:e.deltaY,left:0});e.preventDefault()}},{passive:false});
 $('car').addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){openBoard(o.dataset.open);return}const c=e.target.closest('.card');if(!c)return;hap('light');c.classList.toggle('flip');const i=+c.dataset.i;if(i!==cur){cur=i;tune(i);c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}});
-$('lede').addEventListener('click',e=>{if(e.target.id==='why')openSheet('How reliable is this?',`<div class="warnp"><p>It uses very little data: 134 interviews that candidates shared on the @csetranscripts Telegram channel. Each board has only 3 to 25.</p><p>So it cannot predict your marks. Treat it as a rough guide, not a rule.</p><p>"Typical score" means the middle candidate's marks. Half got more, half got less.</p><p>The Official tab is different. It uses UPSC's own marks for every selected candidate.</p></div>`)});
+$('rankn').onclick=()=>{const d=$('allb');d.open=true;hap('light');setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'start'}),60)};
+$('lede').addEventListener('click',e=>{if(e.target.id==='why')openSheet('How reliable is this?',`<div class="warnp"><p>It uses very little data: 134 interviews that candidates shared on the <a data-tg href="https://t.me/csetranscripts">@csetranscripts</a> Telegram channel. Each board has only 3 to 25.</p><p>So it cannot predict your marks. Treat it as a rough guide, not a rule.</p><p>"Typical score" means the middle candidate's marks. Half got more, half got less.</p><p>The Official tab is different. It uses UPSC's own marks for every selected candidate.</p></div>`)});
 /* boards view */
 function tools(){const act=Object.entries(F).flatMap(([k,s])=>[...s].map(v=>`<button class="pill" aria-pressed="true" data-rm="${k}|${esc(v)}" aria-label="Remove ${esc(FL[k])} ${esc(v)}">${esc(k==='y'?'CSE '+v:k==='w'?'Work ex: '+v:k==='src'?SRC[v]:lbl[v]||v)}<span class="x" aria-hidden="true">×</span></button>`)).join('');
  $('tools').innerHTML=`<button class="pill" id="fopen">Filter${nF()?' ('+nF()+')':''}</button><div class="seg" role="group" aria-label="Sort boards by">${[['med','Typical'],['hi','Most 200+'],['sd','Most varied']].map(([k,t])=>`<button data-sort="${k}" aria-pressed="${k===sortB}">${t}</button>`).join('')}</div>${act}`}
 function league(){$('board-list').innerHTML=G.map(([b,s],i)=>`<button class="lr" data-board="${esc(b)}"><span class="k">${i+1}</span><span class="nm"><span class="sw" style="background:${colOf(b)}"></span>${esc(b)}</span><span class="md">${sortB==='hi'?pc(s.hi):sortB==='sd'?'±'+Math.round(s.sd):Math.round(s.med)}<small>${sortB==='hi'?'got 200+':sortB==='sd'?'marks vary':'typical'}</small></span><span class="ln">${s.v.map(x=>`<i class="dot ${cls(x)}" style="left:${pos(x)}"></i>`).join('')}<i class="med" style="left:${pos(s.med)}"></i></span></button>`).join('')||'<div class="empty">Nothing matches. <button class="pill" id="freset">Clear filters</button></div>'}
 $('v-boards').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.go){hap();return go(t.dataset.go)}
  if(t.id==='fopen')return openFilters();if(t.id==='freset'){Object.values(F).forEach(s=>s.clear());return render()}
- if(t.dataset.sort){sortB=t.dataset.sort;hap();return render()}
+ if(t.dataset.sort){sortB=['med','hi','sd'].includes(t.dataset.sort)?t.dataset.sort:'med';hap();return render()}
  if(t.dataset.rm){const[k,v]=t.dataset.rm.split('|');F[k].delete(v);hap();return render()}
  if(t.dataset.board)openBoard(t.dataset.board)});
 /* sheet */
