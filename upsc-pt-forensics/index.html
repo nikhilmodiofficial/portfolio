@@ -331,7 +331,7 @@ const cls=x=>x>=200?'h':x<=165?'l':'';
 const F={y:new Set(),src:new Set(),mo:new Set(),s:new Set(),w:new Set(),bg:new Set(),op:new Set()};
 const FL={y:'Exam year',src:'Where the data came from',mo:'Interview month',s:'Session',w:'Work experience',bg:'Graduation subject',op:'Optional subject'};const SRC={Transcripts:'Telegram channel',Community:'Added here'};
 const lbl={FN:'Forenoon',AN:'Afternoon'};
-const optsOf=k=>({y:['2024','2025','2026'],src:['Transcripts','Community'],mo:['Dec','Jan','Feb'],s:['FN','AN'],w:['Yes','No']}[k]||[...new Set(D.flatMap(d=>[].concat(d[k])))].filter(Boolean).sort());
+const optsOf=k=>({y:['2024','2025'],src:['Transcripts','Community'],mo:['Dec','Jan','Feb'],s:['FN','AN'],w:['Yes','No']}[k]||[...new Set(D.flatMap(d=>[].concat(d[k])))].filter(Boolean).sort());
 const val=(d,k)=>k==='w'?(d.w?'Yes':'No'):k==='y'?String(d.y):d[k];
 const pass=(d,f=F)=>Object.keys(f).every(k=>!f[k].size||[].concat(val(d,k)).some(v=>f[k].has(v)));
 const nF=()=>Object.values(F).reduce((a,s)=>a+s.size,0);
@@ -416,12 +416,12 @@ function official(){const R=O[oy];const P=R.map(r=>r[3]),W=R.map(r=>r[2]);const 
 $('oy').addEventListener('click',e=>{const b=e.target.closest('[data-oy]');if(!b)return;oy=b.dataset.oy;[...$('oy').children].forEach(x=>x.setAttribute('aria-pressed',x===b));hap();official()});
 $('off').addEventListener('change',e=>{if(e.target.id==='myT'){const v=parseInt(e.target.value,10);if(!isNaN(v)){myT=v;official();hap('light')}}});
 /* add */
-const BOARDS=Object.keys(BP);let A={y:'2026',busy:false,msg:'',ok:false};let COMM=[];
+const BOARDS=Object.keys(BP);let A={y:'2025',busy:false,msg:'',ok:false};let COMM=[];
 const live=()=>!!(SB.url&&SB.key);const doneAdd=()=>{try{return localStorage.getItem('ptf-added')}catch(e){return null}};
 function keepVals(){const ids=['a-b','a-m','a-mo','a-bg','a-op','a-ex','a-tr'];const o={};ids.forEach(i=>{const e=$(i);if(e)o[i]=e.value});return o}
 function addView(){const kv=keepVals();setTimeout(()=>{for(const i in kv){const e=$(i);if(e&&kv[i])e.value=kv[i]}if(kv['a-tr'])document.querySelector('.step2')&&(document.querySelector('.step2').open=true)},0);$('addsub').textContent=live()?`Takes 10 seconds. We don't ask your name. ${COMM.length} people have added theirs.`:"Takes 10 seconds. We don't ask your name. Opening soon.";
  $('addf').innerHTML=`${doneAdd()?'<div class="msg ok">You have already added your marks. Thank you!</div>':''}<form class="form" id="af" novalidate>
- <div class="f"><h4>Exam year</h4><div class="seg" role="group" aria-label="Exam year">${['2024','2025','2026'].map(y=>`<button type="button" data-ay="${y}" aria-pressed="${y===A.y}">CSE ${y}</button>`).join('')}</div></div>
+ <div class="f"><h4>Exam year</h4><div class="seg" role="group" aria-label="Exam year">${['2025','2024'].map(y=>`<button type="button" data-ay="${y}" aria-pressed="${y===A.y}">CSE ${y}</button>`).join('')}</div></div>
  <div class="f"><label for="a-b"><h4>Your board</h4></label><select class="sel" id="a-b"><option value="">Choose</option>${BOARDS.map(b=>`<option>${esc(b)}</option>`).join('')}<option value="Other">Other or not sure</option></select></div>
  <div class="f"><label for="a-m"><h4>Your interview marks (out of 275)</h4></label><input class="marks" id="a-m" type="number" inputmode="numeric" min="40" max="275" placeholder="182"></div>
  <details class="step2"><summary><span>Share your full interview too<small>Questions and answers. Helps others the most.</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="in">
