@@ -30,7 +30,7 @@ button{cursor:pointer}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .logo b{display:block;font:800 17px/1 var(--d);letter-spacing:-.01em}
 .logo small{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
-.tg{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--coal);color:var(--bone);text-decoration:none;font-weight:600;font-size:15px}
+.tg{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:99px;background:var(--red);color:#fff8f2;box-shadow:0 4px 14px rgba(214,42,30,.28);text-decoration:none;font-weight:600;font-size:15px}
 .tg:active{transform:scale(.97)}
 .top h1{font-size:clamp(34px,9vw,54px);margin:26px 0 8px;max-width:14ch}
 .lede{color:var(--mute);font-size:15.5px}
@@ -40,7 +40,7 @@ button{cursor:pointer}
 <header class="top"><div class="w">
 <div class="bar1">
 <a class="logo" href="#boards" aria-label="UPSC PT Forensics, by humblemodi"><svg width="46" height="34" viewBox="0 0 46 34" aria-hidden="true"><ellipse cx="23" cy="17" rx="20" ry="12.5" fill="none" stroke="#d62a1e" stroke-width="3.4" transform="rotate(-9 23 17)"/><text x="23" y="24" font-family="Rethink Sans,sans-serif" font-weight="800" font-size="16" fill="#1d1c1a" text-anchor="middle">PT</text></svg><span><b>UPSC PT Forensics</b><small>by humblemodi</small></span></a>
-<a class="tg" data-tg href="https://t.me/humblemodi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5L19 7l-7.5 8.5L18 20z"/></svg>Message</a>
+<a class="tg" href="#add" id="addtop"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add your marks</a>
 </div>
 <h1 id="h1">How does your board mark?</h1>
 <p class="lede" id="lede"></p>
@@ -78,6 +78,8 @@ button{cursor:pointer}
 .paths{display:grid;gap:10px;margin:22px 0 6px}
 .path{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:0 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);font-weight:700;font-size:16.5px;text-align:left;transition:transform .2s var(--ease)}
 .path:active{transform:scale(.98)}
+.path.hot{background:var(--red);border-color:var(--red);color:#fff8f2}
+.path.hot small,.path.hot svg{color:#ffd9d3}
 .path small{display:block;font-weight:400;font-size:13.5px;color:var(--mute)}
 .path svg{flex:none;color:var(--mute)}
 details.all summary{list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;font-weight:700;border-top:1px solid var(--line)}
@@ -132,11 +134,11 @@ main{padding:0 0 24px}
 <div class="paths">
 <button class="path" data-go="compare"><span>Compare two boards<small>See them side by side</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 <button class="path" data-go="insights"><span>What affects your marks<small>10 quick findings</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-<button class="path" data-go="add"><span>Add your marks<small>Help next year's candidates. No name needed.</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+<button class="path hot" data-go="add"><span>Add your marks<small>Help next year's candidates. No name needed.</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
 </div>
 <details class="all"><summary>All boards, ranked by marks<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
 <div class="tools2" id="tools"></div><div class="league" id="board-list"></div></details>
-<p class="hint">Data: @csetranscripts Telegram channel and UPSC. Made by humblemodi.</p>
+<p class="hint">Data: @csetranscripts Telegram channel and UPSC. Made by humblemodi. <a data-tg href="https://t.me/humblemodi" style="color:var(--text);font-weight:600">Message me on Telegram</a></p>
 </div></section>
 
 <style>
@@ -218,6 +220,15 @@ details.opt summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;
 details.opt .in{display:grid;gap:16px;padding-top:8px}
 .msg{padding:14px 16px;font-size:15.5px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .msg.ok{border-color:var(--green)}.msg.err{border-color:var(--red)}
+.ta{width:100%;min-height:180px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font:15.5px/1.5 var(--b);resize:vertical}
+.step2{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:4px 16px}
+.step2 summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;cursor:pointer;list-style:none}
+.step2 summary::-webkit-details-marker{display:none}
+.step2 summary small{display:block;font-weight:400;font-size:13.5px;color:var(--mute)}
+.step2 .in{display:grid;gap:14px;padding:4px 0 16px}
+.read{white-space:pre-wrap;font-size:14.5px;line-height:1.55;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;max-height:420px;overflow:auto}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:var(--r);background:var(--bone2);margin-top:22px;font-size:15px}
+.contact a{flex:none;min-height:44px;padding:0 16px;border-radius:99px;background:var(--coal);color:var(--bone);display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .fine{font-size:13.5px;color:var(--mute)}
 </style>
@@ -235,7 +246,8 @@ details.opt .in{display:grid;gap:16px;padding-top:8px}
 .nav svg{width:22px;height:22px}
 .nav button[aria-current=page]{color:var(--text)}
 .nav button[aria-current=page] svg{color:var(--red)}
-.nav .plus svg{color:var(--green)}
+.nav .plus{color:var(--red)!important}
+.nav .plus svg{width:40px;height:40px;padding:9px;border-radius:99px;background:var(--red);color:#fff8f2!important;margin-top:-16px;box-shadow:0 4px 14px rgba(214,42,30,.3)}
 </style>
 <nav class="nav" aria-label="Sections"><div class="w" id="nav"></div></nav>
 
@@ -351,7 +363,7 @@ function openSheet(title,html,mount){$('sht').textContent=title;$('shb').innerHT
 function closeSheet(){const sh=$('sheet'),sc=$('scrim');sh.classList.remove('on');sc.classList.remove('on');setTimeout(()=>{sh.hidden=true;sc.hidden=true},260);document.body.style.overflow='';try{tg&&tg.BackButton.hide()}catch(e){}onClose&&onClose();onClose=null}
 $('shx').onclick=closeSheet;$('scrim').onclick=closeSheet;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sheet').hidden)closeSheet()});
 if(tg){try{tg.BackButton.onClick(closeSheet)}catch(e){}}
-function trRow(d){const meta=[d.mo,lbl[d.s],d.du?Math.round(d.du)+' min':'',d.op!=='Not stated'?d.op:''].filter(Boolean).join(', ');return`<div class="tr"><button aria-expanded="false"><span class="m ${cls(d.m)}">${d.m}</span><span><span style="display:block;font-weight:600;font-size:14.5px">${esc(d.daf||d.bg.join(', '))}</span><span class="s">${esc(meta||(d.src==='Community'?'Added here, CSE '+d.y:''))}</span></span><svg class="c" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="more" hidden>${d.q.length?`<ol>${d.q.map(x=>`<li>${esc(x.replace(/^q\s?\d+\s*[.):-]?\s*/i,''))}</li>`).join('')}</ol>`:''}${d.ex?`<q>${esc(d.ex)}</q>`:''}${!d.q.length&&!d.ex?'<span class="s">No more details shared.</span>':''}</div></div>`}
+function trRow(d){const meta=[d.mo,lbl[d.s],d.du?Math.round(d.du)+' min':'',d.op!=='Not stated'?d.op:''].filter(Boolean).join(', ');return`<div class="tr"><button aria-expanded="false"><span class="m ${cls(d.m)}">${d.m}</span><span><span style="display:block;font-weight:600;font-size:14.5px">${esc(d.daf||d.bg.join(', '))}</span><span class="s">${esc(meta||(d.src==='Community'?'Added here, CSE '+d.y:''))}</span></span><svg class="c" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="more" hidden>${d.q.length?`<ol>${d.q.map(x=>`<li>${esc(x.replace(/^q\s?\d+\s*[.):-]?\s*/i,''))}</li>`).join('')}</ol>`:''}${d.ex?`<q>${esc(d.ex)}</q>`:''}${d.tx?`<div class="read">${esc(d.tx)}</div>`:''}${!d.q.length&&!d.ex&&!d.tx?'<span class="s">No more details shared.</span>':''}</div></div>`}
 function bindTr(root){root.addEventListener('click',e=>{const b=e.target.closest('.tr>button');if(!b)return;const m=b.nextElementSibling;const o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o);b.parentElement.classList.toggle('open',o);hap()})}
 function openBoard(b){const rows=D.filter(d=>d.b===b&&pass(d)).sort((a,c)=>c.m-a.m);const s=st(rows.map(d=>d.m));if(!s)return;const p=BP[b]||['',[]];hap('medium');
  openSheet(b,`<p class="tagl">${esc(p[0])}</p><div class="tri"><div><b>${Math.round(s.med)}</b><span>typical score</span></div><div class="g"><b>${pc(s.hi)}</b><span>got 200+</span></div><div class="r"><b>${pc(s.lo)}</b><span>got 165 or less</span></div></div>
@@ -399,11 +411,15 @@ $('off').addEventListener('change',e=>{if(e.target.id==='myT'){const v=parseInt(
 /* add */
 const BOARDS=Object.keys(BP);let A={y:'2026',busy:false,msg:'',ok:false};let COMM=[];
 const live=()=>!!(SB.url&&SB.key);const doneAdd=()=>{try{return localStorage.getItem('ptf-added')}catch(e){return null}};
-function addView(){$('addsub').textContent=live()?`Takes 10 seconds. We don't ask your name. ${COMM.length} people have added theirs.`:"Takes 10 seconds. We don't ask your name. Opening soon.";
+function keepVals(){const ids=['a-b','a-m','a-mo','a-bg','a-op','a-ex','a-tr'];const o={};ids.forEach(i=>{const e=$(i);if(e)o[i]=e.value});return o}
+function addView(){const kv=keepVals();setTimeout(()=>{for(const i in kv){const e=$(i);if(e&&kv[i])e.value=kv[i]}if(kv['a-tr'])document.querySelector('.step2')&&(document.querySelector('.step2').open=true)},0);$('addsub').textContent=live()?`Takes 10 seconds. We don't ask your name. ${COMM.length} people have added theirs.`:"Takes 10 seconds. We don't ask your name. Opening soon.";
  $('addf').innerHTML=`${doneAdd()?'<div class="msg ok">You have already added your marks. Thank you!</div>':''}<form class="form" id="af" novalidate>
  <div class="f"><h4>Exam year</h4><div class="seg" role="group" aria-label="Exam year">${['2024','2025','2026'].map(y=>`<button type="button" data-ay="${y}" aria-pressed="${y===A.y}">CSE ${y}</button>`).join('')}</div></div>
  <div class="f"><label for="a-b"><h4>Your board</h4></label><select class="sel" id="a-b"><option value="">Choose</option>${BOARDS.map(b=>`<option>${esc(b)}</option>`).join('')}<option value="Other">Other or not sure</option></select></div>
  <div class="f"><label for="a-m"><h4>Your interview marks (out of 275)</h4></label><input class="marks" id="a-m" type="number" inputmode="numeric" min="40" max="275" placeholder="182"></div>
+ <details class="step2"><summary><span>Share your full interview too<small>Questions and answers. Helps others the most.</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="in">
+ <label for="a-tr" class="fine">Paste or type it the way you remember. Please remove your name and roll number. It shows up after a quick check.</label>
+ <textarea class="ta" id="a-tr" maxlength="10000" placeholder="Chairman: Tell me about your home district...&#10;M1: ..."></textarea></div></details>
  <details class="opt"><summary>Add more details (optional)</summary><div class="in">
  <div class="f"><label for="a-mo"><h4>Month</h4></label><select class="sel" id="a-mo"><option value="">Skip</option><option>Dec</option><option>Jan</option><option>Feb</option><option>Mar</option></select></div>
  <div class="f"><label for="a-bg"><h4>Graduation subject</h4></label><select class="sel" id="a-bg"><option value="">Skip</option>${['Engineering','Medical','Law','Commerce','Agri/Vet','Humanities/other'].map(x=>`<option>${x}</option>`).join('')}</select></div>
@@ -413,18 +429,23 @@ function addView(){$('addsub').textContent=live()?`Takes 10 seconds. We don't as
  <div class="hp" aria-hidden="true"><label for="a-web">Leave empty</label><input id="a-web" tabindex="-1" autocomplete="off"></div>
  ${A.msg?`<div class="msg ${A.ok?'ok':'err'}" role="status">${esc(A.msg)}</div>`:''}
  <button class="go" type="submit" ${!live()||A.busy?'disabled':''}>${A.busy?'Adding…':live()?'Add my marks':'Opening soon'}</button>
- <p class="fine">We save only what you type here. Fake entries are removed.</p></form>`}
+ <p class="fine">We save only what you type here. Fake entries are removed.</p></form>
+ <div class="contact"><span>Questions or corrections?</span><a data-tg href="https://t.me/humblemodi">Message me</a></div>`}
 $('addf').addEventListener('click',e=>{const y=e.target.closest('[data-ay]');if(y){A.y=y.dataset.ay;hap();y.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===y))}});
 $('addf').addEventListener('submit',async e=>{e.preventDefault();const g=$;if(g('a-web').value)return;const b=g('a-b').value,m=parseInt(g('a-m').value,10);
+ if(g('a-tr').value.trim().length>0&&g('a-tr').value.trim().length<40){A.ok=false;A.msg='Your interview text is too short. Add a bit more, or leave it empty.';addView();return}
  if(!b||!(m>=40&&m<=275)){A.ok=false;A.msg=!b?'Please choose your board.':'Please enter marks between 40 and 275.';addView();return}
  A.busy=true;A.msg='';addView();
- try{const r=await fetch(SB.url+'/rest/v1/submissions',{method:'POST',headers:{apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({year:+A.y,board:b,marks:m,month:g('a-mo').value||null,background:g('a-bg').value||null,optional:g('a-op').value.trim()||null,experience:g('a-ex').value.trim()||null})});
-  if(r.ok){A.ok=true;A.msg='Added. Thank you! Your marks are now in every chart.';try{localStorage.setItem('ptf-added','1');tg&&tg.HapticFeedback.notificationOccurred('success')}catch(x){}await loadComm()}else{A.ok=false;A.msg='Could not add. Please check your marks and try again.'}}
+ const H={apikey:SB.key,Authorization:'Bearer '+SB.key,'Content-Type':'application/json',Prefer:'return=minimal'};const id=(crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^Math.random()*16>>c/4).toString(16)));const trx=g('a-tr').value.trim();
+ try{const r=await fetch(SB.url+'/rest/v1/submissions',{method:'POST',headers:H,body:JSON.stringify({id,year:+A.y,board:b,marks:m,month:g('a-mo').value||null,background:g('a-bg').value||null,optional:g('a-op').value.trim()||null,experience:g('a-ex').value.trim()||null})});
+  if(r.ok&&trx.length>=40){try{await fetch(SB.url+'/rest/v1/transcripts',{method:'POST',headers:H,body:JSON.stringify({sub_id:id,body:trx})})}catch(x){}}
+  if(r.ok){A.ok=true;A.msg=trx.length>=40?'Added. Thank you! Your marks are in every chart now. Your interview will show after a quick check.':'Added. Thank you! Your marks are in every chart now.';try{localStorage.setItem('ptf-added','1');tg&&tg.HapticFeedback.notificationOccurred('success')}catch(x){}await loadComm()}else{A.ok=false;A.msg='Could not add. Please check your marks and try again.'}}
  catch(x){A.ok=false;A.msg='No internet. Please try again.'}A.busy=false;addView()});
-async function loadComm(){if(!live())return;try{const r=await fetch(SB.url+'/rest/v1/submissions?select=year,board,marks,month,session,background,optional,workex,experience&hidden=eq.false&limit=5000',{headers:{apikey:SB.key,Authorization:'Bearer '+SB.key}});if(!r.ok)return;const rows=await r.json();
- COMM=rows.filter(x=>Number.isFinite(x.marks)).map(x=>({b:String(x.board||'Other'),m:x.marks,mo:x.month||null,s:x.session||null,o:null,du:null,bg:[x.background||'Humanities/other'],op:x.optional||'Not stated',w:!!x.workex,daf:'',ex:x.experience||'',q:[],y:x.year,src:'Community'}));D.length=TR;D.push(...COMM);render()}catch(e){}}
+async function loadComm(){if(!live())return;try{const r=await fetch(SB.url+'/rest/v1/submissions?select=id,year,board,marks,month,session,background,optional,workex,experience&hidden=eq.false&limit=5000',{headers:{apikey:SB.key,Authorization:'Bearer '+SB.key}});if(!r.ok)return;const rows=await r.json();
+ let TX={};try{const t=await fetch(SB.url+'/rest/v1/transcripts?select=sub_id,body&approved=eq.true&limit=2000',{headers:{apikey:SB.key,Authorization:'Bearer '+SB.key}});if(t.ok)(await t.json()).forEach(x=>TX[x.sub_id]=x.body)}catch(e){}
+ COMM=rows.filter(x=>Number.isFinite(x.marks)).map(x=>({tx:TX[x.id]||'',b:String(x.board||'Other'),m:x.marks,mo:x.month||null,s:x.session||null,o:null,du:null,bg:[x.background||'Humanities/other'],op:x.optional||'Not stated',w:!!x.workex,daf:'',ex:x.experience||'',q:[],y:x.year,src:'Community'}));D.length=TR;D.push(...COMM);render()}catch(e){}}
 /* nav + render */
-const NAV=[['boards','Boards','<path d="M4 6h16M4 12h10M4 18h6"/>'],['compare','Compare','<path d="M8 4v16M16 4v16M4 9h8M12 15h8"/>'],['insights','Findings','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.5 1-2.1A6 6 0 0 0 12 3z"/>'],['official','Official','<path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6"/>'],['add','Add yours','<path d="M12 5v14M5 12h14"/>']];
+const NAV=[['boards','Boards','<path d="M4 6h16M4 12h10M4 18h6"/>'],['compare','Compare','<path d="M8 4v16M16 4v16M4 9h8M12 15h8"/>'],['insights','Findings','<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.3 1 2.1V16h6v-.4c0-.8.4-1.5 1-2.1A6 6 0 0 0 12 3z"/>'],['official','Official','<path d="M4 20V10l8-6 8 6v10M9 20v-6h6v6"/>'],['add','Add yours','<path d="M12 6v12M6 12h12"/>']];
 let view='boards';
 $('nav').innerHTML=NAV.map(([k,t,p])=>`<button data-v="${k}" class="${k==='add'?'plus':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>${t}</button>`).join('');
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){hap();go(b.dataset.v)}});
@@ -433,7 +454,7 @@ function render(){const rows=D.filter(d=>pass(d));
  for(const[k]of NAV){$('v-'+k).hidden=k!==view;document.querySelector(`[data-v=${k}]`).setAttribute('aria-current',k===view?'page':'false')}
  hero(rows);tools();league();document.querySelector('.top').classList.toggle('mini',view!=='boards');
  if(view==='compare')compare(rows);if(view==='insights')insights();if(view==='official')official();if(view==='add')addView()}
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-tg]');if(a&&tg){try{tg.openTelegramLink(a.href);e.preventDefault()}catch(x){}}});
+document.addEventListener('click',e=>{const ad=e.target.closest('#addtop');if(ad){e.preventDefault();hap('medium');go('add');return}const a=e.target.closest('a[data-tg]');if(a&&tg){try{tg.openTelegramLink(a.href);e.preventDefault()}catch(x){}}});
 const h0=location.hash.slice(1);if(NAV.some(n=>n[0]===h0))view=h0;
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(NAV.some(n=>n[0]===h)&&h!==view){view=h;render()}});
 scale();render();loadComm();setInterval(loadComm,60000);
